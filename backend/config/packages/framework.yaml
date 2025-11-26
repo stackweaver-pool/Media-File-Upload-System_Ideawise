@@ -1,0 +1,11 @@
+framework:
+    secret: '%env(APP_SECRET)%'
+    http_method_override: true
+    trusted_proxies: '%env(TRUSTED_PROXIES)%'
+    trusted_hosts: '%env(TRUSTED_HOSTS)%'
+    session: false
+    serializer: { enabled: true }
+    request:
+        formats:
+            json: ['application/json']
+    validation: { enable_annotations: true }

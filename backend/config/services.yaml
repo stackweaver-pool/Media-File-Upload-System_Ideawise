@@ -1,0 +1,18 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            string $basePath: '%kernel.project_dir%/var/uploads'
+            string $finalPath: '%kernel.project_dir%/var/files'
+
+    App\:
+        resource: '../src/*'
+        exclude: '../src/**/{Kernel.php}'
+
+    predis_client:
+        class: Predis\Client
+        arguments:
+            - '%env(REDIS_DSN)%'
+            
+    Predis\Client: '@predis_client'
